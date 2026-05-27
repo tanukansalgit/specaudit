@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specaudit"
+version = "0.3.0"
+description = "SpecAudit - Adversarial AI debate for specification gap analysis."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+]
+
+[project.optional-dependencies]
+pdf    = ["pdfplumber>=0.11.0"]
+openai = ["openai>=1.0.0"]
+
+[project.scripts]
+specaudit = "specaudit:main"
+
+[project.urls]
+Homepage   = "https://github.com/tanukansalgit/specaudit"
+Repository = "https://github.com/tanukansalgit/specaudit"
+Issues     = "https://github.com/tanukansalgit/specaudit/issues"
+
+# specaudit ships as a single top-level module (specaudit.py), not a package.
+# Without this, setuptools auto-discovery scans the repo and picks up things
+# like prompts/ or tests/ as packages while missing the actual module.
+[tool.setuptools]
+py-modules = ["specaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# SpecAudit output directories
+*-specaudit/
+specaudit-output/
+
+# Spec files you may not want to commit
+examples/*.pdf
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local / tool noise (regenerated locally)
+.playwright-mcp/
+.claude/settings.local.json

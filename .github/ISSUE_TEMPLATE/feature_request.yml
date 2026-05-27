@@ -1,0 +1,47 @@
+name: Feature request
+description: New Skeptic lens, document source, CLI option, or other improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For **new document-type lenses**, see [CONTRIBUTING.md](https://github.com/tanukansalgit/specaudit/blob/HEAD/CONTRIBUTING.md) (all three layers must stay in sync). Smallest PRs that match project goals are easiest to merge.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Who is this for and what workflow does it unblock?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Sketch the behavior, CLI flags, or lens focus. Links to similar tools are fine.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skeptic lens / document type
+        - Document loader (URL or file format)
+        - CLI or output format
+        - Provider (LLM backend)
+        - Tests or CI
+        - Docs only
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a PR for this
+          required: false

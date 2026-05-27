@@ -1,0 +1,71 @@
+name: Bug report
+description: Unexpected behavior, wrong output, or a crash
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste API keys, tokens, or confidential URLs. Use sanitized examples or `--provider mock` when possible.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: What you expected versus what happened (one short paragraph is fine).
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Exact command line, input type (file path or URL), and a minimal sample if you can share one.
+      placeholder: |
+        specaudit examples/sample-design-doc.md --provider mock
+        ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: specaudit version
+      description: From `specaudit --version` or `python -c "import specaudit; print(specaudit.__version__)"`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - anthropic
+        - openai
+        - mock
+        - other / not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: doc-type
+    attributes:
+      label: Document type (if known)
+      options:
+        - unknown
+        - design-doc
+        - prd
+        - runbook
+        - rfc
+        - api-spec
+        - migration
+        - general
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and Python version (`python --version`).
+    validations:
+      required: false
