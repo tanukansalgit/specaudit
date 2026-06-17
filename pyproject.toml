@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-pdf    = ["pdfplumber>=0.11.0"]
+pdf    = ["pdfplumber>=0.11.10"]
 openai = ["openai>=1.0.0"]
 
 [project.scripts]
